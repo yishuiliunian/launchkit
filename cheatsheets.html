@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Cheatsheet Bundle — Git, Docker, TypeScript, SQL & More</title>
+  <meta name="description" content="10 beautifully designed developer cheatsheets covering Git, Docker, TypeScript, SQL, React, CSS, Regex, Vim, and VS Code. Print-friendly PDF format.">
+  <link rel="canonical" href="https://yoursite.com/cheatsheets.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="Developer Cheatsheet Bundle — Git, Docker, TypeScript, SQL & More">
+  <meta property="og:description" content="10 beautifully designed developer cheatsheets covering Git, Docker, TypeScript, SQL, React, CSS, Regex, Vim, and VS Code. Print-friendly PDF format.">
+  <meta property="og:url" content="https://yoursite.com/cheatsheets.html">
+  <meta property="og:site_name" content="LaunchKit">
+  <meta property="product:price:amount" content="9">
+  <meta property="product:price:currency" content="USD">
+
+  <!-- Schema.org Product JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Developer Cheatsheet Bundle",
+    "description": "10 beautifully designed developer cheatsheets covering Git, Docker, TypeScript, SQL, React, CSS, Regex, Vim, and VS Code. Print-friendly PDF format.",
+    "offers": {
+      "@type": "Offer",
+      "price": "9",
+      "priceCurrency": "USD",
+      "url": "https://yishuiliunian.gumroad.com/l/dev-cheatsheets",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#0a0e17',
+            surface: '#111827',
+            surfaceLight: '#1f2937',
+            accent: '#10b981',
+            accentDark: '#059669',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .glow { box-shadow: 0 0 40px rgba(16, 185, 129, 0.15); }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(16, 185, 129, 0.12); }
+    code { font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace; }
+  </style>
+</head>
+<body class="bg-base text-gray-200 antialiased">
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-base/80 backdrop-blur-lg border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-xl font-bold text-white tracking-tight">
+        <span class="text-accent">&#9670;</span> LaunchKit
+      </a>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="text-sm text-gray-400 hover:text-white transition-colors">Home</a>
+        <a href="https://yishuiliunian.gumroad.com/l/dev-cheatsheets"
+           target="_blank" rel="noopener"
+           class="text-sm font-medium bg-accent hover:bg-accentDark text-black px-4 py-2 rounded-lg transition-colors">
+          Get the Bundle
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-transparent pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24 text-center relative">
+      <div class="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 text-accent text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Print-friendly PDF format
+      </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-6">
+        Developer<br class="sm:hidden"> Cheatsheet Bundle
+      </h1>
+      <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+        10 essential cheatsheets for your daily workflow. Stop Googling the same commands &mdash; pin them next to your monitor.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://yishuiliunian.gumroad.com/l/dev-cheatsheets"
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-accent hover:bg-accentDark text-black font-semibold text-lg px-8 py-4 rounded-xl transition-colors glow">
+          Get the Bundle &mdash; $9
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <span class="text-sm text-gray-500">10 cheatsheets &middot; Instant download</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cheatsheet Cards -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 sm:mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">What's Inside</h2>
+        <p class="text-gray-400 text-lg max-w-xl mx-auto">Every cheatsheet is designed for quick scanning &mdash; find what you need in seconds, not minutes.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 1. Git Commands -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-lg font-bold">1</div>
+            <h3 class="text-lg font-semibold text-white">Git Commands</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm space-y-1 overflow-x-auto">
+            <code class="text-accent block">git rebase -i HEAD~3</code>
+            <code class="text-accent block">git stash pop</code>
+            <code class="text-accent block">git cherry-pick &lt;hash&gt;</code>
+          </div>
+          <p class="text-sm text-gray-400">Covers branching, merging, rebasing, stashing, and undoing changes.</p>
+        </div>
+
+        <!-- 2. Docker & Docker Compose -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-lg font-bold">2</div>
+            <h3 class="text-lg font-semibold text-white">Docker & Docker Compose</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm space-y-1 overflow-x-auto">
+            <code class="text-accent block">docker compose up -d</code>
+            <code class="text-accent block">docker exec -it &lt;id&gt; bash</code>
+          </div>
+          <p class="text-sm text-gray-400">Covers containers, images, volumes, networks, and compose files.</p>
+        </div>
+
+        <!-- 3. TypeScript Essentials -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-lg font-bold">3</div>
+            <h3 class="text-lg font-semibold text-white">TypeScript Essentials</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm space-y-1 overflow-x-auto">
+            <code class="text-accent block">type Union = A | B</code>
+            <code class="text-accent block">interface Props { name: string }</code>
+          </div>
+          <p class="text-sm text-gray-400">Covers types, interfaces, generics, utility types, and type guards.</p>
+        </div>
+
+        <!-- 4. SQL Queries -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-lg font-bold">4</div>
+            <h3 class="text-lg font-semibold text-white">SQL Queries</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm overflow-x-auto">
+            <code class="text-accent block">SELECT * FROM users</code>
+            <code class="text-accent block">WHERE created_at &gt; NOW()</code>
+            <code class="text-accent block">&nbsp; - INTERVAL '7 days'</code>
+          </div>
+          <p class="text-sm text-gray-400">Covers joins, subqueries, aggregations, window functions, and indexes.</p>
+        </div>
+
+        <!-- 5. Linux/Bash Commands -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-lg font-bold">5</div>
+            <h3 class="text-lg font-semibold text-white">Linux/Bash Commands</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm space-y-1 overflow-x-auto">
+            <code class="text-accent block">find . -name "*.log" -mtime +7 -delete</code>
+            <code class="text-accent block">awk '{print $1}'</code>
+          </div>
+          <p class="text-sm text-gray-400">Covers file ops, text processing, process management, and networking.</p>
+        </div>
+
+        <!-- 6. React Hooks -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-lg font-bold">6</div>
+            <h3 class="text-lg font-semibold text-white">React Hooks</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm space-y-1 overflow-x-auto">
+            <code class="text-accent block">const [state, setState] = useState()</code>
+            <code class="text-accent block">useEffect(() =&gt; {}, [])</code>
+          </div>
+          <p class="text-sm text-gray-400">Covers useState, useEffect, useContext, useRef, useMemo, and custom hooks.</p>
+        </div>
+
+        <!-- 7. CSS Grid & Flexbox -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-lg font-bold">7</div>
+            <h3 class="text-lg font-semibold text-white">CSS Grid & Flexbox</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm overflow-x-auto">
+            <code class="text-accent block">grid-template-columns:</code>
+            <code class="text-accent block">&nbsp; repeat(auto-fit,</code>
+            <code class="text-accent block">&nbsp; minmax(200px, 1fr))</code>
+          </div>
+          <p class="text-sm text-gray-400">Covers grid layouts, flexbox alignment, and responsive patterns.</p>
+        </div>
+
+        <!-- 8. Regex Patterns -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-lg font-bold">8</div>
+            <h3 class="text-lg font-semibold text-white">Regex Patterns</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm space-y-1.5 overflow-x-auto">
+            <div>
+              <code class="text-accent block">/^[\w.-]+@[\w.-]+\.\w{2,}$/</code>
+              <span class="text-gray-500 text-xs">email</span>
+            </div>
+            <div>
+              <code class="text-accent block">/\b\d{1,3}(\.\d{1,3}){3}\b/</code>
+              <span class="text-gray-500 text-xs">IP address</span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400">Covers common patterns, groups, lookaheads, and quantifiers.</p>
+        </div>
+
+        <!-- 9. Vim Commands -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-lg font-bold">9</div>
+            <h3 class="text-lg font-semibold text-white">Vim Commands</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm space-y-1.5 overflow-x-auto">
+            <div>
+              <code class="text-accent">ciw</code>
+              <span class="text-gray-500 text-xs ml-2">change inner word</span>
+            </div>
+            <div>
+              <code class="text-accent">:%s/old/new/g</code>
+              <span class="text-gray-500 text-xs ml-2">find &amp; replace</span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400">Covers navigation, editing, visual mode, macros, and registers.</p>
+        </div>
+
+        <!-- 10. Keyboard Shortcuts (VS Code) -->
+        <div class="bg-surface border border-white/5 rounded-2xl p-6 card-hover sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-sm font-bold">10</div>
+            <h3 class="text-lg font-semibold text-white">Keyboard Shortcuts (VS Code)</h3>
+          </div>
+          <div class="bg-base rounded-lg p-3 mb-4 text-sm space-y-1.5 overflow-x-auto">
+            <div>
+              <code class="text-accent">Cmd+Shift+P</code>
+              <span class="text-gray-500 text-xs ml-2">command palette</span>
+            </div>
+            <div>
+              <code class="text-accent">Cmd+D</code>
+              <span class="text-gray-500 text-xs ml-2">select next occurrence</span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400">Covers editing, navigation, terminal, debugging, and extensions.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Cheatsheets -->
+  <section class="py-16 sm:py-24 bg-surface/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 sm:mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Why Cheatsheets?</h2>
+        <p class="text-gray-400 text-lg max-w-xl mx-auto">Because your brain has better things to remember than command flags.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center">
+            <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <h3 class="text-white font-semibold mb-2">Stop Googling the Same Commands</h3>
+          <p class="text-sm text-gray-400">Everything you keep searching for, organized in one place and always within reach.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center">
+            <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          </div>
+          <h3 class="text-white font-semibold mb-2">Print and Pin Next to Your Monitor</h3>
+          <p class="text-sm text-gray-400">Designed for print. Tape them to your wall, desk, or wherever you code.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center">
+            <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          </div>
+          <h3 class="text-white font-semibold mb-2">Beautiful Design, Not Text Dumps</h3>
+          <p class="text-sm text-gray-400">Thoughtfully laid out with syntax highlighting and visual hierarchy you actually want to look at.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center">
+            <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-white font-semibold mb-2">Covers 90% of Daily Use Cases</h3>
+          <p class="text-sm text-gray-400">Curated for real-world usage. No obscure flags &mdash; just the commands you actually need every day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 sm:mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">What You Get</h2>
+        <p class="text-gray-400 text-lg max-w-xl mx-auto">Professionally crafted reference sheets, ready to use the moment you download.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="flex items-start gap-4 bg-surface border border-white/5 rounded-xl p-5">
+          <div class="w-8 h-8 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold mb-1">High-Resolution PDF</h3>
+            <p class="text-sm text-gray-400">Crisp on any screen, from Retina displays to 4K monitors.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 bg-surface border border-white/5 rounded-xl p-5">
+          <div class="w-8 h-8 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold mb-1">Print-Friendly</h3>
+            <p class="text-sm text-gray-400">Optimized for both A4 and US Letter paper sizes.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 bg-surface border border-white/5 rounded-xl p-5">
+          <div class="w-8 h-8 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold mb-1">Dark & Light Versions</h3>
+            <p class="text-sm text-gray-400">Each cheatsheet comes in both variants to match your setup.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 bg-surface border border-white/5 rounded-xl p-5">
+          <div class="w-8 h-8 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold mb-1">Syntax-Highlighted Code</h3>
+            <p class="text-sm text-gray-400">Color-coded examples that are easy to scan at a glance.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 bg-surface border border-white/5 rounded-xl p-5">
+          <div class="w-8 h-8 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold mb-1">Organized by Category</h3>
+            <p class="text-sm text-gray-400">Logical groupings so you find commands in seconds.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 bg-surface border border-white/5 rounded-xl p-5">
+          <div class="w-8 h-8 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold mb-1">Free Updates</h3>
+            <p class="text-sm text-gray-400">New versions and improvements delivered at no extra cost.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 sm:py-24 bg-surface/50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 sm:mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+      </div>
+      <div class="space-y-4">
+        <details class="group bg-surface border border-white/5 rounded-xl" open>
+          <summary class="flex items-center justify-between cursor-pointer p-5 text-white font-medium">
+            What format are they in?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-gray-400 text-sm -mt-1">
+            High-resolution PDF files, optimized for both screen viewing and print. They look great on any device and come out perfectly when printed.
+          </div>
+        </details>
+        <details class="group bg-surface border border-white/5 rounded-xl">
+          <summary class="flex items-center justify-between cursor-pointer p-5 text-white font-medium">
+            Can I print them?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-gray-400 text-sm -mt-1">
+            Absolutely! They're specifically designed to be printed on A4 or US Letter paper. Pin them up next to your monitor for instant reference.
+          </div>
+        </details>
+        <details class="group bg-surface border border-white/5 rounded-xl">
+          <summary class="flex items-center justify-between cursor-pointer p-5 text-white font-medium">
+            Are dark mode versions included?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-gray-400 text-sm -mt-1">
+            Yes, each cheatsheet comes in both light and dark variants. Use the dark version on screen and the light version for printing &mdash; or whichever you prefer.
+          </div>
+        </details>
+        <details class="group bg-surface border border-white/5 rounded-xl">
+          <summary class="flex items-center justify-between cursor-pointer p-5 text-white font-medium">
+            Will more topics be added?
+            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-gray-400 text-sm -mt-1">
+            Yes! New cheatsheets are added regularly based on community requests. All updates are free &mdash; once you buy the bundle, you get every future addition.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Ready to Level Up Your Workflow?</h2>
+      <p class="text-gray-400 text-lg mb-8 max-w-xl mx-auto">
+        Get all 10 cheatsheets for just <span class="text-white font-semibold">$9</span>. That's less than a dollar per cheatsheet.
+      </p>
+      <a href="https://yishuiliunian.gumroad.com/l/dev-cheatsheets"
+         target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 bg-accent hover:bg-accentDark text-black font-semibold text-lg px-8 py-4 rounded-xl transition-colors glow">
+        Get the Cheatsheet Bundle &mdash; $9
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <div class="mt-8 p-5 bg-surface border border-white/5 rounded-xl inline-block">
+        <p class="text-sm text-gray-400">
+          Want everything? Get the <span class="text-white font-medium">Complete LaunchKit Bundle</span> &mdash; all 3 products for
+          <span class="text-accent font-semibold">$99</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+        <a href="index.html" class="text-lg font-bold text-white tracking-tight">
+          <span class="text-accent">&#9670;</span> LaunchKit
+        </a>
+        <div class="flex items-center gap-6 text-sm text-gray-400">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="https://yishuiliunian.gumroad.com/l/dev-cheatsheets" target="_blank" rel="noopener" class="hover:text-white transition-colors">Gumroad</a>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/5 text-center text-sm text-gray-500">
+        &copy; 2025 LaunchKit. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaunchKit — Premium Developer Templates & Tools</title>
+  <meta name="description" content="Ship faster with LaunchKit. Premium Next.js SaaS starter kit, Tailwind CSS landing page templates, and developer cheatsheets. Built for developers who want to launch quickly.">
+  <meta name="keywords" content="nextjs saas starter, tailwind templates, developer cheatsheets, saas boilerplate, tailwind landing pages">
+  <link rel="canonical" href="https://launchkit.dev/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="LaunchKit — Premium Developer Templates & Tools">
+  <meta property="og:description" content="Ship faster with LaunchKit. Premium Next.js SaaS starter kit, Tailwind CSS landing page templates, and developer cheatsheets.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://launchkit.dev/">
+  <meta property="og:image" content="https://launchkit.dev/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LaunchKit — Premium Developer Templates & Tools">
+  <meta name="twitter:description" content="Ship faster with LaunchKit. Premium Next.js SaaS starter kit, Tailwind CSS landing page templates, and developer cheatsheets.">
+  <meta name="twitter:image" content="https://launchkit.dev/og-image.png">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0a0e17',
+            accent: '#10b981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0a0e17; }
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .animate-gradient {
+      background-size: 200% 200%;
+      animation: gradient-shift 8s ease infinite;
+    }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-answer.open { max-height: 200px; }
+    .faq-chevron { transition: transform 0.3s ease; }
+    .faq-chevron.open { transform: rotate(180deg); }
+  </style>
+
+  <!-- Schema.org Product Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "LaunchKit SaaS Starter",
+    "description": "A production-ready Next.js SaaS boilerplate with authentication, Stripe payments, Prisma ORM, admin dashboard, and more.",
+    "brand": { "@type": "Brand", "name": "LaunchKit" },
+    "offers": {
+      "@type": "Offer",
+      "price": "79.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://yishuiliunian.gumroad.com/l/saas-starter"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Tailwind Landing Pages",
+    "description": "10 stunning landing page templates built with Tailwind CSS. Fully responsive, dark mode support, no build step required.",
+    "brand": { "@type": "Brand", "name": "LaunchKit" },
+    "offers": {
+      "@type": "Offer",
+      "price": "29.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://yishuiliunian.gumroad.com/l/tailwind-landing-pack"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Dev Cheatsheets",
+    "description": "10 beautifully designed cheatsheets covering Git, Docker, TypeScript, SQL, Linux, React, CSS, Regex, Vim, and VS Code shortcuts.",
+    "brand": { "@type": "Brand", "name": "LaunchKit" },
+    "offers": {
+      "@type": "Offer",
+      "price": "9.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://yishuiliunian.gumroad.com/l/dev-cheatsheets"
+    }
+  }
+  </script>
+</head>
+<body class="bg-dark text-gray-200 antialiased">
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-dark/80 backdrop-blur-lg border-b border-gray-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="text-xl font-bold text-white">LaunchKit</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#saas-starter" class="text-sm text-gray-400 hover:text-white transition-colors">SaaS Starter</a>
+          <a href="#tailwind-pack" class="text-sm text-gray-400 hover:text-white transition-colors">Landing Pages</a>
+          <a href="#cheatsheets" class="text-sm text-gray-400 hover:text-white transition-colors">Cheatsheets</a>
+          <a href="#bundle" class="text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">Bundle Deal</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-gray-400 hover:text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-800/50 bg-dark/95 backdrop-blur-lg">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#saas-starter" class="block text-sm text-gray-400 hover:text-white transition-colors">SaaS Starter</a>
+        <a href="#tailwind-pack" class="block text-sm text-gray-400 hover:text-white transition-colors">Landing Pages</a>
+        <a href="#cheatsheets" class="block text-sm text-gray-400 hover:text-white transition-colors">Cheatsheets</a>
+        <a href="#bundle" class="block text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">Bundle Deal</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-dark to-blue-900/20 animate-gradient"></div>
+    <div class="absolute inset-0">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-sm font-medium mb-8">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        Premium Developer Resources
+      </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight">
+        Ship Faster.<br><span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Code Smarter.</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+        Premium developer resources to launch your next project in days, not months.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#saas-starter" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
+          Browse Products
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#bundle" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg border border-gray-700 hover:border-emerald-500/50 text-white font-semibold transition-all hover:bg-emerald-500/5">
+          Get the Bundle — $99
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+      <div class="mt-16 flex flex-wrap items-center justify-center gap-8 text-sm text-gray-500">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          Instant Download
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          Free Updates
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          30-Day Guarantee
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="max-w-7xl mx-auto px-4"><div class="border-t border-gray-800/50"></div></div>
+
+  <!-- Product 1: SaaS Starter -->
+  <section id="saas-starter" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <!-- Left: Info -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wide">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              Most Popular
+            </span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">LaunchKit SaaS Starter</h2>
+          <div class="flex items-baseline gap-2 mb-6">
+            <span class="text-4xl font-extrabold text-white">$79</span>
+            <span class="text-gray-500 text-lg">one-time</span>
+          </div>
+          <p class="text-lg text-gray-400 leading-relaxed mb-8">
+            A production-ready Next.js SaaS boilerplate with everything you need to launch your startup.
+          </p>
+
+          <!-- Features -->
+          <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Everything Included</h3>
+          <div class="grid sm:grid-cols-2 gap-3 mb-8">
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Next.js 14 App Router
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Authentication (NextAuth.js)
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Stripe Payments & Subscriptions
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Prisma ORM + PostgreSQL
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Admin Dashboard
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Beautiful Landing Page
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Email Templates
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              SEO Optimized
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="https://yishuiliunian.gumroad.com/l/saas-starter" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
+              Buy Now — $79
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="saas-starter.html" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg border border-gray-700 hover:border-gray-600 text-gray-300 hover:text-white font-semibold transition-all">
+              Learn More
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: What's Included card -->
+        <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8 hover:border-gray-700 transition-colors">
+          <h3 class="text-lg font-semibold text-white mb-6 flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            What's Included
+          </h3>
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Full Source Code</h4>
+                <p class="text-sm text-gray-500 mt-0.5">Complete Next.js codebase, ready to customize and deploy</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Documentation</h4>
+                <p class="text-sm text-gray-500 mt-0.5">Step-by-step setup guide and architecture overview</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Free Updates</h4>
+                <p class="text-sm text-gray-500 mt-0.5">All future updates and improvements at no extra cost</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Discord Community Access</h4>
+                <p class="text-sm text-gray-500 mt-0.5">Get help and share ideas with other builders</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="max-w-7xl mx-auto px-4"><div class="border-t border-gray-800/50"></div></div>
+
+  <!-- Product 2: Tailwind Landing Pages -->
+  <section id="tailwind-pack" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">Tailwind Landing Pages</h2>
+        <div class="flex items-baseline gap-2 justify-center mb-6">
+          <span class="text-4xl font-extrabold text-white">$29</span>
+          <span class="text-gray-500 text-lg">one-time</span>
+        </div>
+        <p class="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          10 stunning landing page templates built with Tailwind CSS. Copy, paste, customize.
+        </p>
+      </div>
+
+      <!-- Template Themes -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-12">
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-blue-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-blue-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">Startup</span>
+        </div>
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-purple-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-purple-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">Agency</span>
+        </div>
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-emerald-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-emerald-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">SaaS</span>
+        </div>
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-amber-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-amber-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">Portfolio</span>
+        </div>
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-rose-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-rose-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">Product</span>
+        </div>
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-cyan-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-cyan-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">Blog</span>
+        </div>
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-orange-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-orange-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">Crypto</span>
+        </div>
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-teal-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-teal-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">Health</span>
+        </div>
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-indigo-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-indigo-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">Education</span>
+        </div>
+        <div class="group bg-gray-900/50 border border-gray-800 rounded-xl p-5 text-center hover:border-pink-500/50 transition-all cursor-default">
+          <div class="w-10 h-10 rounded-full bg-pink-500 mx-auto mb-3 group-hover:scale-110 transition-transform"></div>
+          <span class="text-sm font-medium text-gray-300">E-commerce</span>
+        </div>
+      </div>
+
+      <!-- Key Features -->
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mb-12">
+        <div class="flex items-center gap-3 bg-gray-900/30 border border-gray-800/50 rounded-lg px-5 py-4">
+          <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          <span class="text-gray-300 font-medium">Fully Responsive</span>
+        </div>
+        <div class="flex items-center gap-3 bg-gray-900/30 border border-gray-800/50 rounded-lg px-5 py-4">
+          <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          <span class="text-gray-300 font-medium">Dark Mode Support</span>
+        </div>
+        <div class="flex items-center gap-3 bg-gray-900/30 border border-gray-800/50 rounded-lg px-5 py-4">
+          <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          <span class="text-gray-300 font-medium">Tailwind CDN — No Build Step</span>
+        </div>
+        <div class="flex items-center gap-3 bg-gray-900/30 border border-gray-800/50 rounded-lg px-5 py-4">
+          <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          <span class="text-gray-300 font-medium">Semantic HTML</span>
+        </div>
+        <div class="flex items-center gap-3 bg-gray-900/30 border border-gray-800/50 rounded-lg px-5 py-4">
+          <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          <span class="text-gray-300 font-medium">Accessible</span>
+        </div>
+        <div class="flex items-center gap-3 bg-gray-900/30 border border-gray-800/50 rounded-lg px-5 py-4">
+          <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          <span class="text-gray-300 font-medium">Fast Loading</span>
+        </div>
+      </div>
+
+      <div class="text-center flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="https://yishuiliunian.gumroad.com/l/tailwind-landing-pack" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
+          Buy Now — $29
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="tailwind-pack.html" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg border border-gray-700 hover:border-gray-600 text-gray-300 hover:text-white font-semibold transition-all">
+          Learn More
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="max-w-7xl mx-auto px-4"><div class="border-t border-gray-800/50"></div></div>
+
+  <!-- Product 3: Dev Cheatsheets -->
+  <section id="cheatsheets" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <!-- Left: Topics Grid -->
+        <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8 hover:border-gray-700 transition-colors order-2 lg:order-1">
+          <h3 class="text-lg font-semibold text-white mb-6 flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            10 Cheatsheets Included
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x1f4bb;</span>
+              <span class="text-sm font-medium text-gray-300">Git Commands</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x1f433;</span>
+              <span class="text-sm font-medium text-gray-300">Docker & Docker Compose</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x1f4d8;</span>
+              <span class="text-sm font-medium text-gray-300">TypeScript Essentials</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x1f5c3;</span>
+              <span class="text-sm font-medium text-gray-300">SQL Queries</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x1f427;</span>
+              <span class="text-sm font-medium text-gray-300">Linux/Bash Commands</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x269b;</span>
+              <span class="text-sm font-medium text-gray-300">React Hooks</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x1f3a8;</span>
+              <span class="text-sm font-medium text-gray-300">CSS Grid & Flexbox</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x1f50d;</span>
+              <span class="text-sm font-medium text-gray-300">Regex Patterns</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x1f4dd;</span>
+              <span class="text-sm font-medium text-gray-300">Vim Commands</span>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700/50">
+              <span class="text-lg">&#x2328;</span>
+              <span class="text-sm font-medium text-gray-300">Keyboard Shortcuts (VS Code)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Info -->
+        <div class="order-1 lg:order-2">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">Dev Cheatsheets</h2>
+          <div class="flex items-baseline gap-2 mb-6">
+            <span class="text-4xl font-extrabold text-white">$9</span>
+            <span class="text-gray-500 text-lg">one-time</span>
+          </div>
+          <p class="text-lg text-gray-400 leading-relaxed mb-8">
+            10 beautifully designed cheatsheets covering the tools you use every day.
+          </p>
+
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 text-sm font-medium mb-8">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Print-friendly PDF format
+          </div>
+
+          <div class="space-y-4 mb-8">
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              High-resolution, crisp typography
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Covers the most-used commands and patterns
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Perfect for pinning above your monitor
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="https://yishuiliunian.gumroad.com/l/dev-cheatsheets" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
+              Buy Now — $9
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="cheatsheets.html" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg border border-gray-700 hover:border-gray-600 text-gray-300 hover:text-white font-semibold transition-all">
+              Learn More
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bundle Deal -->
+  <section id="bundle" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-900/40 via-gray-900 to-blue-900/40 border border-emerald-500/20">
+        <div class="absolute inset-0">
+          <div class="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl"></div>
+          <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="relative px-8 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div class="text-center max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-sm font-semibold mb-6">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+              Best Value
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
+              Get All 3 for <span class="text-emerald-400">$99</span>
+            </h2>
+            <div class="flex items-center justify-center gap-3 mb-8">
+              <span class="text-lg text-gray-500 line-through">$117</span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-semibold">Save $18</span>
+            </div>
+
+            <!-- Bundle contents -->
+            <div class="grid sm:grid-cols-3 gap-4 mb-10">
+              <div class="bg-dark/50 border border-gray-800 rounded-xl p-5">
+                <div class="text-2xl font-bold text-white mb-1">$79</div>
+                <div class="text-sm font-medium text-gray-400">SaaS Starter Kit</div>
+                <div class="text-xs text-gray-600 mt-1">Next.js boilerplate</div>
+              </div>
+              <div class="bg-dark/50 border border-gray-800 rounded-xl p-5">
+                <div class="text-2xl font-bold text-white mb-1">$29</div>
+                <div class="text-sm font-medium text-gray-400">Landing Pages</div>
+                <div class="text-xs text-gray-600 mt-1">10 Tailwind templates</div>
+              </div>
+              <div class="bg-dark/50 border border-gray-800 rounded-xl p-5">
+                <div class="text-2xl font-bold text-white mb-1">$9</div>
+                <div class="text-sm font-medium text-gray-400">Dev Cheatsheets</div>
+                <div class="text-xs text-gray-600 mt-1">10 PDF cheatsheets</div>
+              </div>
+            </div>
+
+            <a href="https://yishuiliunian.gumroad.com/l/dev-bundle" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-lg font-bold transition-all hover:shadow-xl hover:shadow-emerald-500/30 hover:scale-105">
+              Get the Bundle — $99
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <p class="mt-4 text-sm text-gray-500">Instant download. 30-day money-back guarantee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="max-w-7xl mx-auto px-4"><div class="border-t border-gray-800/50"></div></div>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 sm:py-28">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <p class="text-gray-400">Everything you need to know before purchasing.</p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- FAQ 1 -->
+        <div class="faq-item border border-gray-800 rounded-xl overflow-hidden hover:border-gray-700 transition-colors">
+          <button class="faq-toggle w-full flex items-center justify-between px-6 py-5 text-left" aria-expanded="false">
+            <span class="font-semibold text-white pr-4">What format are the products in?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-gray-400 leading-relaxed">The SaaS Starter is a full Next.js codebase (ZIP). Landing pages are HTML/CSS files. Cheatsheets are high-resolution PDFs.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item border border-gray-800 rounded-xl overflow-hidden hover:border-gray-700 transition-colors">
+          <button class="faq-toggle w-full flex items-center justify-between px-6 py-5 text-left" aria-expanded="false">
+            <span class="font-semibold text-white pr-4">Is there a refund policy?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-gray-400 leading-relaxed">Yes! 30-day money-back guarantee. If you're not satisfied, email us for a full refund.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item border border-gray-800 rounded-xl overflow-hidden hover:border-gray-700 transition-colors">
+          <button class="faq-toggle w-full flex items-center justify-between px-6 py-5 text-left" aria-expanded="false">
+            <span class="font-semibold text-white pr-4">Do I get free updates?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-gray-400 leading-relaxed">Yes. All future updates are included at no extra cost.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item border border-gray-800 rounded-xl overflow-hidden hover:border-gray-700 transition-colors">
+          <button class="faq-toggle w-full flex items-center justify-between px-6 py-5 text-left" aria-expanded="false">
+            <span class="font-semibold text-white pr-4">What license do the products come with?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-gray-400 leading-relaxed">Personal and commercial use. Build unlimited projects for yourself or clients.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item border border-gray-800 rounded-xl overflow-hidden hover:border-gray-700 transition-colors">
+          <button class="faq-toggle w-full flex items-center justify-between px-6 py-5 text-left" aria-expanded="false">
+            <span class="font-semibold text-white pr-4">Can I use these for client projects?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-gray-400 leading-relaxed">Absolutely. The license covers both personal and commercial use.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="faq-item border border-gray-800 rounded-xl overflow-hidden hover:border-gray-700 transition-colors">
+          <button class="faq-toggle w-full flex items-center justify-between px-6 py-5 text-left" aria-expanded="false">
+            <span class="font-semibold text-white pr-4">How do I get support?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-gray-400 leading-relaxed">Join our Discord community or email support@launchkit.dev.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800/50 bg-gray-900/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="#" class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="text-lg font-bold text-white">LaunchKit</span>
+          </a>
+          <p class="text-sm text-gray-500 leading-relaxed">Premium developer resources to help you ship faster and code smarter.</p>
+        </div>
+
+        <!-- Products -->
+        <div>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Products</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#saas-starter" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">SaaS Starter Kit</a></li>
+            <li><a href="#tailwind-pack" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">Tailwind Landing Pages</a></li>
+            <li><a href="#cheatsheets" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">Dev Cheatsheets</a></li>
+            <li><a href="#bundle" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">Bundle Deal</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Legal</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="text-sm text-gray-500 hover:text-gray-300 transition-colors">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Social -->
+        <div>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Connect</h4>
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-400 hover:text-white transition-all" aria-label="Twitter/X">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-400 hover:text-white transition-all" aria-label="GitHub">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+          <p class="text-sm text-gray-600 mt-4">support@launchkit.dev</p>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800/50 mt-10 pt-8 text-center">
+        <p class="text-sm text-gray-600">&copy; 2025 LaunchKit. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const chevron = item.querySelector('.faq-chevron');
+        const isOpen = answer.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('.faq-chevron').forEach(c => c.classList.remove('open'));
+        document.querySelectorAll('.faq-toggle').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        // Toggle current
+        if (!isOpen) {
+          answer.classList.add('open');
+          chevron.classList.add('open');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

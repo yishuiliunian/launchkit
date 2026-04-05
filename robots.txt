@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /assets/
+Disallow: /images/
+
+Sitemap: https://launchkit.dev/sitemap.xml
