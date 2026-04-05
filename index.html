@@ -61,9 +61,9 @@
     "offers": {
       "@type": "Offer",
       "price": "79.00",
-      "priceCurrency": "USD",
+      "priceCurrency": "ETH",
       "availability": "https://schema.org/InStock",
-      "url": "https://yishuiliunian.gumroad.com/l/saas-starter"
+      "url": "https://ethtools.xyz/saas-starter.html"
     }
   }
   </script>
@@ -77,9 +77,9 @@
     "offers": {
       "@type": "Offer",
       "price": "29.00",
-      "priceCurrency": "USD",
+      "priceCurrency": "ETH",
       "availability": "https://schema.org/InStock",
-      "url": "https://yishuiliunian.gumroad.com/l/tailwind-landing-pack"
+      "url": "https://ethtools.xyz/tailwind-pack.html"
     }
   }
   </script>
@@ -93,9 +93,9 @@
     "offers": {
       "@type": "Offer",
       "price": "9.00",
-      "priceCurrency": "USD",
+      "priceCurrency": "ETH",
       "availability": "https://schema.org/InStock",
-      "url": "https://yishuiliunian.gumroad.com/l/dev-cheatsheets"
+      "url": "https://ethtools.xyz/cheatsheets.html"
     }
   }
   </script>
@@ -241,7 +241,7 @@
           </div>
 
           <div class="flex flex-col sm:flex-row gap-3">
-            <a href="https://yishuiliunian.gumroad.com/l/saas-starter" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
+            <a href="javascript:void(0)" onclick="openPayment('saas-starter')" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
               Buy Now — $79
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
@@ -390,7 +390,7 @@
       </div>
 
       <div class="text-center flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="https://yishuiliunian.gumroad.com/l/tailwind-landing-pack" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
+        <a href="javascript:void(0)" onclick="openPayment('tailwind-pack')" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
           Buy Now — $29
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>
@@ -490,7 +490,7 @@
           </div>
 
           <div class="flex flex-col sm:flex-row gap-3">
-            <a href="https://yishuiliunian.gumroad.com/l/dev-cheatsheets" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
+            <a href="javascript:void(0)" onclick="openPayment('cheatsheets')" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25">
               Buy Now — $9
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
@@ -544,7 +544,7 @@
               </div>
             </div>
 
-            <a href="https://yishuiliunian.gumroad.com/l/dev-bundle" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-lg font-bold transition-all hover:shadow-xl hover:shadow-emerald-500/30 hover:scale-105">
+            <a href="javascript:void(0)" onclick="openPayment('bundle')" class="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-lg font-bold transition-all hover:shadow-xl hover:shadow-emerald-500/30 hover:scale-105">
               Get the Bundle — $99
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
@@ -728,5 +728,183 @@
       });
     });
   </script>
+
+<!-- ETH Payment Modal -->
+<div id="payModal" style="display:none" class="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closePayment()"></div>
+  <div class="relative bg-[#111827] border border-gray-700 rounded-2xl p-8 max-w-md w-full shadow-2xl">
+    <button onclick="closePayment()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl">&times;</button>
+    
+    <div id="payStep1">
+      <h3 class="text-xl font-bold text-white mb-1">Pay with ETH</h3>
+      <p class="text-gray-400 text-sm mb-4">for <span id="payProductName" class="text-emerald-400 font-semibold"></span></p>
+      
+      <div class="bg-[#0a0e17] rounded-lg p-4 mb-4 text-center">
+        <div class="text-3xl font-bold text-emerald-400" id="payAmountETH">Loading...</div>
+        <div class="text-gray-500 text-sm mt-1">≈ $<span id="payAmountUSD"></span> USD</div>
+      </div>
+      
+      <div class="mb-4">
+        <label class="text-gray-400 text-xs uppercase tracking-wider block mb-2">Send ETH to this address</label>
+        <div class="flex items-center gap-2 bg-[#0a0e17] rounded-lg p-3 border border-gray-700">
+          <code class="text-emerald-400 text-xs flex-1 break-all">0xfa152914c6d9ea69b3afb77b8d476d6973966ba7</code>
+          <button onclick="copyAddr()" class="text-gray-400 hover:text-emerald-400 transition-colors" title="Copy">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+      
+      <div id="payQR" class="flex justify-center mb-4"></div>
+      
+      <p class="text-gray-500 text-xs text-center mb-4">Send on <strong class="text-gray-300">Ethereum Mainnet</strong> only. After sending, paste your transaction hash below.</p>
+      
+      <div class="mb-4">
+        <label class="text-gray-400 text-xs uppercase tracking-wider block mb-2">Transaction Hash</label>
+        <input id="payTxHash" type="text" placeholder="0x..." class="w-full bg-[#0a0e17] border border-gray-700 rounded-lg px-4 py-3 text-white font-mono text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500/50">
+      </div>
+      
+      <button onclick="verifyPayment()" class="w-full py-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold transition-all" id="payVerifyBtn">
+        Verify Payment
+      </button>
+      <p id="payError" class="text-red-400 text-sm mt-2 text-center hidden"></p>
+    </div>
+    
+    <div id="payStep2" style="display:none" class="text-center">
+      <div class="text-5xl mb-4">✓</div>
+      <h3 class="text-xl font-bold text-emerald-400 mb-2">Payment Verified!</h3>
+      <p class="text-gray-400 mb-6">Your download is ready.</p>
+      <a id="payDownloadLink" href="#" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download Now
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+const WALLET = '0xfa152914c6d9ea69b3afb77b8d476d6973966ba7';
+const RPC = 'https://eth.drpc.org';
+const PRODUCTS = {
+  'saas-starter': { name: 'LaunchKit SaaS Starter', usd: 79, file: 'nextjs-saas-starter-v1.0.zip' },
+  'tailwind-pack': { name: 'Tailwind Landing Pages', usd: 29, file: 'tailwind-landing-pack-v1.0.zip' },
+  'cheatsheets': { name: 'Dev Cheatsheets', usd: 9, file: 'dev-cheatsheets-v1.0.zip' },
+  'bundle': { name: 'LaunchKit Complete Bundle', usd: 99, file: 'launchkit-bundle-v1.0.zip' }
+};
+let currentProduct = null;
+let requiredWei = 0n;
+
+async function openPayment(productId) {
+  currentProduct = PRODUCTS[productId];
+  if (!currentProduct) return;
+  document.getElementById('payProductName').textContent = currentProduct.name;
+  document.getElementById('payAmountUSD').textContent = currentProduct.usd;
+  document.getElementById('payAmountETH').textContent = 'Loading...';
+  document.getElementById('payStep1').style.display = 'block';
+  document.getElementById('payStep2').style.display = 'none';
+  document.getElementById('payError').classList.add('hidden');
+  document.getElementById('payTxHash').value = '';
+  document.getElementById('payModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  
+  try {
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd');
+    const d = await r.json();
+    const ethPrice = d.ethereum.usd;
+    const ethAmount = (currentProduct.usd / ethPrice);
+    const ethRounded = Math.ceil(ethAmount * 1e6) / 1e6;
+    requiredWei = BigInt(Math.ceil(ethAmount * 1e18));
+    document.getElementById('payAmountETH').textContent = ethRounded.toFixed(6) + ' ETH';
+  } catch(e) {
+    document.getElementById('payAmountETH').textContent = 'Price unavailable';
+  }
+  
+  generateQR('payQR', 'ethereum:' + WALLET);
+}
+
+function closePayment() {
+  document.getElementById('payModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function copyAddr() {
+  navigator.clipboard.writeText(WALLET);
+  const btn = event.currentTarget;
+  btn.innerHTML = '<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
+  setTimeout(() => {
+    btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
+  }, 2000);
+}
+
+async function verifyPayment() {
+  const txHash = document.getElementById('payTxHash').value.trim();
+  const errEl = document.getElementById('payError');
+  const btn = document.getElementById('payVerifyBtn');
+  errEl.classList.add('hidden');
+  
+  if (!/^0x[a-fA-F0-9]{64}$/.test(txHash)) {
+    errEl.textContent = 'Please enter a valid transaction hash (0x + 64 hex chars)';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  
+  btn.textContent = 'Verifying...';
+  btn.disabled = true;
+  
+  try {
+    const r = await fetch(RPC, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({jsonrpc:'2.0', method:'eth_getTransactionByHash', params:[txHash], id:1})
+    });
+    const d = await r.json();
+    const tx = d.result;
+    
+    if (!tx) {
+      errEl.textContent = 'Transaction not found. It may still be pending — try again in a minute.';
+      errEl.classList.remove('hidden');
+      btn.textContent = 'Verify Payment';
+      btn.disabled = false;
+      return;
+    }
+    
+    if (tx.to && tx.to.toLowerCase() !== WALLET.toLowerCase()) {
+      errEl.textContent = 'Transaction recipient does not match our wallet address.';
+      errEl.classList.remove('hidden');
+      btn.textContent = 'Verify Payment';
+      btn.disabled = false;
+      return;
+    }
+    
+    const txValue = BigInt(tx.value);
+    const minRequired = requiredWei * 95n / 100n;
+    if (txValue < minRequired) {
+      const sent = Number(txValue) / 1e18;
+      const needed = Number(requiredWei) / 1e18;
+      errEl.textContent = `Insufficient amount. Sent: ${sent.toFixed(6)} ETH, Required: ~${needed.toFixed(6)} ETH`;
+      errEl.classList.remove('hidden');
+      btn.textContent = 'Verify Payment';
+      btn.disabled = false;
+      return;
+    }
+    
+    const baseURL = 'https://github.com/yishuiliunian/launchkit/releases/download/v1.0.0/';
+    document.getElementById('payDownloadLink').href = baseURL + currentProduct.file;
+    document.getElementById('payStep1').style.display = 'none';
+    document.getElementById('payStep2').style.display = 'block';
+  } catch(e) {
+    errEl.textContent = 'Verification failed. Please try again.';
+    errEl.classList.remove('hidden');
+    btn.textContent = 'Verify Payment';
+    btn.disabled = false;
+  }
+}
+
+function generateQR(containerId, text) {
+  const container = document.getElementById(containerId);
+  const url = 'https://chart.googleapis.com/chart?cht=qr&chs=180x180&chl=' + encodeURIComponent(text) + '&chco=10b981';
+  container.innerHTML = '<img src="' + url + '" alt="QR Code" class="rounded-lg" width="180" height="180" style="image-rendering:pixelated">';
+}
+</script>
+
 </body>
 </html>
